@@ -1,0 +1,22 @@
+# PIC swarm grid, He at 1 atm, 300 K (gas density only; electrons hit atoms at rest), 300 Td
+# Swarm benchmark, [P1] Section 3.1. Written by inputs/swarm/swarm_grid.py.
+# nu_max*dt = 0.05 (nu_max = 2.196221825e+12 1/s); tau_eps = 4.457e-12 s (BOLSIG+);
+# relax 1.138e-08 s = 2554.2 tau_eps, measure 4.553e-08 s = 10216.8 tau_eps, 10 blocks.
+mode                 = swarm
+gas                  = He
+pressure_Pa          = 101325
+T_gas_K              = 300.0
+swarm_EN_Td          = 300
+swarm_dt_s           = 2.276637e-14      # nu_max*dt = 0.050000, P = 1 - exp(-nu_max dt) = 0.04877
+swarm_n_e            = 10000
+swarm_relax_steps    = 500000
+swarm_measure_steps  = 2000000
+swarm_blocks         = 10
+init_Te_K            = 11604.5       # 1 eV Maxwellian start
+ionization_model     = equal_isotropic   # as in the BOLSIG+ reference (equal energy sharing)
+collision_scheme     = per_particle
+seed                 = 6711
+e_cross_sections_file        = ../../data/turner_benchmark_he_electron_table.dat   # Biagi 7.1, same as BOLSIG+
+ion_cross_sections_file.He+  = ../../data/turner_benchmark_he_ion_table.dat        # read by set_gas; ions discarded
+ion_cross_sections_unit_m2.He+ = 1e-20
+ion_subcycles.He+    = 1

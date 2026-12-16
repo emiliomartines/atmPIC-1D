@@ -1,0 +1,17 @@
+# eduPIC Ar reference case (Donko et al., PSST 30, 095017 (2021)); the values are the
+# compile-time constants of upstream eduPIC 1.0 (src/upstream/eduPIC.cpp).
+# Copy into the run directory as input.txt.  Units are in the key names (SI, T in K).
+
+gas               = Ar
+pressure_Pa       = 10.0
+T_gas_K           = 350.0
+frequency_Hz      = 13.56e6
+voltage_V         = 250.0        # amplitude; V(x=0) = voltage_V cos(2 pi f t), V(x=gap) = 0
+gap_m             = 0.025
+n_grid            = 400          # grid points, including both electrodes
+steps_per_cycle   = 4000         # electron time steps per RF period (multiple of 20)
+ion_subcycles.Ar+ = 20           # Ar+ moved every 20 electron steps
+weight            = 7.0e4        # real particles per superparticle
+electrode_area_m2 = 1.0e-4       # fictive; only weight / area matters
+n_init            = 1000         # initial electrons and ions (init cycle only)
+# seed            = 12345        # optional fixed random seed (generator seeded with seed + cycles done)

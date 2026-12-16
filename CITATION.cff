@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, together with the eduPIC paper."
+title: "atmPIC-1D"
+version: "1.0"
+license: GPL-3.0-only
+repository-code: "https://github.com/emiliomartines/atmPIC-1D"
+authors:
+  - family-names: Martines
+    given-names: Emilio
+    orcid: "https://orcid.org/0000-0002-4181-2959"
+    affiliation: "Università degli Studi di Milano-Bicocca"
+references:
+  - type: article
+    authors:
+      - family-names: Donkó
+        given-names: Zoltán
+      - family-names: Derzsi
+        given-names: Aranka
+      - family-names: Vass
+        given-names: Máté
+      - family-names: Horváth
+        given-names: Benedek
+      - family-names: Wilczek
+        given-names: Sebastian
+      - family-names: Hartmann
+        given-names: Botond
+      - family-names: Hartmann
+        given-names: Peter
+    title: "eduPIC: an introductory particle based code for radio-frequency plasma simulation"
+    journal: "Plasma Sources Science and Technology"
+    volume: 30
+    start: "095017"
+    year: 2021
+    doi: "10.1088/1361-6595/ac0b55"

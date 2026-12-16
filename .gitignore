@@ -1,0 +1,4 @@
+build/
+runs/
+data/*.dat
+__pycache__/

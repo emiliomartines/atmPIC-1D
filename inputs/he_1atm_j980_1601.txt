@@ -1,0 +1,89 @@
+# Input deck of the atmospheric-pressure helium discharge of [P1] Section 3.3: 4.5 MHz, 1 mm gap, fixed current
+# amplitude J0 = 980 A/m^2, He2+ volume recombination on, metastables with spaced steady-state jumps
+# (analysis/meta_steady.py), 1601 grid points. The published state was reached from an earlier 801-point state
+# refined to 1601 points (analysis/regrid_metastables.py) and continued to convergence as described in [P1] Section 2.6;
+# meta_accel was set to 1 for the final cycles. Units in the key names (SI; energies in eV, temperatures in K).
+# [P1]: E. Martines, A Parallel 1D PIC/MCC Code for Radio-Frequency Helium Discharges at Atmospheric Pressure
+# (Plasma, submitted).
+
+gas                          = He
+pressure_Pa                  = 101325.0      # 1 atm
+T_gas_K                      = 300.0
+frequency_Hz                 = 4.5e6         # Neretti 2018 (B1)
+voltage_V                    = 500.0         # current drive: only initializes the surface charge of a fresh start
+gap_m                        = 1.0e-3
+n_grid                       = 1601          # dx = 0.625 um; resolution test 2026-11-06
+steps_per_cycle              = 9761200       # dt_e = 2.27659e-14 s, nu_max dt_e = 0.049999 (D2); divisible by 10, 100, 400
+xt_time_bins                 = 400           # 24403 steps per bin (D3)
+ion_subcycles.He+            = 10            # D3
+ion_subcycles.He2+           = 100           # D3
+ion_collision_check          = reached
+weight                       = 3.0e5         # D1
+electrode_area_m2            = 1.0e-4        # fictive; only weight / area matters
+n_init                       = 100000        # fresh start only (not used on restart)
+init_Te_K                    = 11604.5
+init_Ti_K                    = 300.0
+ionization_model             = equal_isotropic
+e_cross_sections_file        = ../../data/turner_benchmark_he_electron_table.dat   # Biagi 7.1 (LXCat), Turner 2013 tables
+ion_cross_sections_file.He+  = ../../data/turner_benchmark_he_ion_table.dat        # Phelps, CM energy
+ion_cross_sections_unit_m2.He+ = 1e-20
+collision_scheme             = per_particle_screened
+electron_targets             = thermal
+rng                          = philox
+seed                         = 20251025
+
+# grid electrodes (stage D): geometric transparencies (B3), Bischoff 2018 placeholders (C1), SEE energy placeholder (C2)
+transparency_pow             = 0.44          # powered grid, x = 0
+transparency_gnd             = 0.64          # grounded grid, x = L
+e_reflection                 = 0.5
+see_gamma.He+                = 0.3
+see_gamma.He2+               = 0.2
+see_energy_eV                = 1.0           # sensitivity runs at 0.1 and 5 eV planned (item 11)
+
+# drive (B4; B2 replaced 2026-11-05): ideal sinusoidal current source, no DC path (no dc_choke_H_m2), J0 set by the
+# power loop: J0 *= 1 + clamp(gain (P_target / P_abs - 1), +-max_step) at the end of every cycle (P_abs = field work on
+# the particles over the cycle)
+drive                        = current
+current_amplitude_A_m2       = 980.0         # A/m^2
+power_control                = off           # J0 held at 980 A/m^2 (option 3)
+power_log                    = on
+
+# stage C: He2+ and conversion (C6)
+he2_conversion               = on
+polarizability_A3            = 0.205         # printed Langevin reference only (K0 > 0 sets nu)
+he2_mobility_K0_cm2_Vs       = 16.70         # Beaty & Patterson 1965
+
+# stage E: metastables He*, He2* (C3-C5, D3, A2)
+metastables                  = on
+meta_update_steps            = 24403         # 5.56e-10 s = one XT bin
+meta_accel                   = 1             # time accurate (pjump_1601.sh, after cycle 110: full-jump ratios 0.9790 / 0.9675 within 0.05)
+meta_gas_velocity_m_s        = 0.42          # 2 L/min through Ø 10 mm, from the powered to the grounded grid (A2)
+meta_triplet_fraction        = 1.0
+meta_singlet_fraction        = 0.5           # Donko 2018 partition
+meta_DN_He_m1s1              = 1.485e21      # Deloche 1976, D p0 with p0 reduced to 273 K (corrected 2026-11-02)
+meta_DN_He2_m1s1             = 1.078e21
+meta_k3_m6s                  = 1.7e-46       # Myers & Cunningham 1977 I
+meta_beta11_m3s              = 1.8e-15       # Myers & Cunningham 1977 I
+meta_beta12_m3s              = 2.5e-15       # Deloche 1976
+meta_beta22_m3s              = 1.3e-16       # Myers & Cunningham 1977 II
+meta_chi11                   = 0.30          # Deloche 1976
+meta_chi12                   = 0.15          # midpoint of Deloche's 0-0.3 (C4)
+meta_chi22                   = 0.15
+meta_he2_destruction_s       = 0.0
+meta_superelastic_He_m3s     = 4.2e-15       # Deloche 1976 gamma1
+meta_superelastic_He2_m3s    = 3.8e-15       # Deloche 1976 gamma2
+meta_stepwise                = on            # Ralchenko 2008, 2^3S
+meta_see_gamma.He            = 0.9           # Dunning & Smith 1971 (C3)
+meta_see_gamma.He2           = 0.9
+meta_wall_flux_factor        = 0.25          # n vbar / 4
+meta_he2_energy_eV           = 17.9          # Deloche 1976 p. 1144
+
+# diagnostics (measurement cycles only)
+excitation_xt                = on
+# He2+ volume recombination ([P1] Section 2.5)
+recombination                = on
+recomb_model                 = deloche       # U1: Deloche 1976 central values (k0 5e-27 cm6/s, x 1, ke 4.0e-20 cm6/s, y 4)
+recomb_every_steps           = 400           # U4: multiple of ion_subcycles.He2+ (100), divides steps_per_cycle
+recomb_smooth_m              = 5e-6          # U3: n_e and T_e (without drift) pooled over 9 cells at 1601 points
+recomb_frac_He               = 0.70          # U2: Deloche p. 1165
+recomb_frac_He2              = 0

@@ -1,0 +1,23 @@
+# PIC swarm, thermal electron targets, He at 1 atm, 300 K, 10 Td
+# Thermal targets, Supplementary Section S2 of [P1]. Written by inputs/swarm/swarm_thermal.py.
+# nu_max*dt = 0.1 (nu_max = 2.196221825e+12 1/s); tau_eps = 1.123e-09 s (BOLSIG+, 0 K);
+# relax 2.249e-08 s = 20.0 tau_eps, measure 4.553e-08 s = 40.6 tau_eps, 10 blocks.
+mode                 = swarm
+gas                  = He
+pressure_Pa          = 101325
+T_gas_K              = 300.0
+swarm_EN_Td          = 10
+swarm_dt_s           = 4.553274e-14      # nu_max*dt = 0.100000, P = 1 - exp(-nu_max dt) = 0.09516
+swarm_n_e            = 10000
+swarm_relax_steps    = 494000
+swarm_measure_steps  = 1000000
+swarm_blocks         = 10
+init_Te_K            = 11604.5       # 1 eV Maxwellian start
+ionization_model     = equal_isotropic
+collision_scheme     = per_particle_screened
+electron_targets     = thermal       # target atom from the Maxwellian at T_gas_K
+seed                 = 8300
+e_cross_sections_file        = ../../data/turner_benchmark_he_electron_table.dat   # Biagi 7.1
+ion_cross_sections_file.He+  = ../../data/turner_benchmark_he_ion_table.dat        # read by set_gas; ions discarded
+ion_cross_sections_unit_m2.He+ = 1e-20
+ion_subcycles.He+    = 1

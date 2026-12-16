@@ -1,0 +1,17 @@
+# Analysis environment. Recreate on any machine with:
+#   conda env create -f environment.yml
+# (works without root)
+#
+# Versions pinned 2026-10-16 to the system Python of SL-neutroni (Debian 13 packages),
+# on which all analysis/ scripts have been run so far. On SL-neutroni the scripts run
+# with the system python3 directly; conda is not installed there.
+# Not yet tested as a conda environment.
+name: pic-analysis
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13.5
+  - numpy=2.2.4        # all analysis scripts
+  - matplotlib=3.10.1  # edupic_ref_compare.py (plots)
+  - pillow=11.1.0      # digitize_edupic_fig.py (reads the paper figures)
+  - scipy=1.15.3       # not used yet; installed on SL-neutroni

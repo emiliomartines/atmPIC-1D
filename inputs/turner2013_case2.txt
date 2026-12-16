@@ -1,0 +1,29 @@
+# Turner et al., Phys. Plasmas 20, 013507 (2013), doi:10.1063/1.4775084, benchmark case 2 (Table I).
+# He, electrons + He+ only, no secondary emission, absorbing electrodes, no subcycling.
+# Copy into the run directory (runs/<run id>/) as input.txt; the cross-section paths are relative to it.
+# Procedure: ./atmPIC1D 0 ; ./atmPIC1D 5087 ; ./atmPIC1D 32 m   -> 5120 RF cycles in total (4096000 steps),
+#            averages over the last 32 cycles (25600 steps), as in Table I.
+# Differences from the benchmark specification (judged negligible):
+#   - voltage phase: eduPIC applies V0 cos(wt), Turner V0 sin(wt) (no effect on the averages after 5120 cycles)
+#   - physical constants: CODATA 2014 values in the code, Turner asks for CODATA 2006 (differences < 1e-6 relative)
+
+gas                          = He
+pressure_Pa                  = 13.29564525      # = N k_B T with N = 3.21e+21 m^-3, T = 300 K (Table I gives N)
+T_gas_K                      = 300.0
+frequency_Hz                 = 13.56e6
+voltage_V                    = 200
+gap_m                        = 0.067
+n_grid                       = 257           # 256 cells, dx = L/256
+steps_per_cycle              = 800          # dt = 1/(800 f)
+ion_subcycles.He+            = 1             # no subcycling in the benchmark
+weight                       = 52343.75      # = n0 A L / n_init, n0 = 5.12e+14 m^-3, A = electrode_area_m2
+electrode_area_m2            = 1.0e-4
+n_init                       = 65536         # 256 particles per cell x 256 cells, each species
+init_Te_K                    = 30000         # initial Maxwellian electrons
+init_Ti_K                    = 300           # initial Maxwellian ions
+atom_mass_kg                 = 6.67e-27      # Table I ion mass, also used for the gas atoms
+ion_mass_kg.He+              = 6.67e-27
+ionization_model             = equal_isotropic   # residual energy split equally, isotropic scattering
+e_cross_sections_file        = ../../data/turner_benchmark_he_electron_table.dat   # Biagi-v7.1, LXCat format
+ion_cross_sections_file.He+  = ../../data/turner_benchmark_he_ion_table.dat        # Phelps, CM energy
+ion_cross_sections_unit_m2.He+ = 1e-20       # the ion table is in units of 1e-20 m^2
