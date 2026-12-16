@@ -62,10 +62,13 @@ The decks give the table paths relative to a run directory two levels below the 
 
 ## Tests
 
-    tests/regression_ar.sh /path/to/new/workdir       # atmPIC1D versus upstream eduPIC 1.0, argon, same seed
+    tests/regression_ar.sh /path/to/new/workdir --reserve   # atmPIC1D versus upstream eduPIC 1.0, argon, same seed
 
 The report (`report.txt` in the work directory) lists every output file as identical or different; the exit
-status is 0 only if all are identical.
+status is 0 only if all are identical. `--reserve` pre-allocates the particle vectors of the upstream copy:
+upstream eduPIC 1.0 keeps a reference to an electron's velocity across an ionization event, which becomes
+invalid when the vector is reallocated (fixed in atmPIC-1D), so without pre-allocation the two codes
+diverge after the first reallocation.
 
 The analysis scripts need Python 3 with NumPy and Matplotlib (`environment.yml`).
 
